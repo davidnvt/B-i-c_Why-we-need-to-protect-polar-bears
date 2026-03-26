@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Polar bears: medical marvel & conservation | IELTS Academic Reading</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-body: #f0f4fa; --text-primary: #1a2c3e; --b1-color: #e6b422; --b2-color: #2c9c6e; --c1-color: #d45c8c; --c2-color: #9b59b6; --shadow-sm: 0 12px 30px rgba(0, 0, 0, 0.05); --radius-xl: 28px; --radius-lg: 20px; }
+        body { font-family: 'Inter', sans-serif; background: linear-gradient(145deg, #eef2f9 0%, #e2eaf5 100%); height: 100vh; overflow: hidden; font-size: 0.85rem; }
+        .dashboard { display: flex; height: 100%; width: 100%; }
+        .reading-section { width: 58%; background: rgba(255, 255, 255, 0.96); overflow-y: auto; padding: 1.6rem 2rem; border-radius: 0 var(--radius-xl) var(--radius-xl) 0; box-shadow: 10px 0 30px -10px rgba(0, 0, 0, 0.08); border-right: 1px solid rgba(0, 0, 0, 0.05); }
+        .quiz-section { width: 42%; background: #f9fbfd; overflow-y: auto; padding: 1.6rem 1.5rem; border-left: 1px solid rgba(0, 0, 0, 0.05); }
+        .reading-section::-webkit-scrollbar, .quiz-section::-webkit-scrollbar { width: 6px; }
+        .reading-section::-webkit-scrollbar-track { background: #e9ecef; border-radius: 10px; }
+        .reading-section::-webkit-scrollbar-thumb { background: #b9c4cf; border-radius: 10px; }
+        h1 { font-family: 'Merriweather', serif; font-size: 1.7rem; font-weight: 700; background: linear-gradient(135deg, #1f3b4c, #2c5a6e); background-clip: text; -webkit-background-clip: text; color: transparent; margin-bottom: 0.4rem; }
+        .brand-link { display: inline-flex; align-items: center; gap: 8px; background: #f1f5f9; padding: 5px 14px; border-radius: 60px; font-weight: 500; font-size: 0.75rem; color: #1e5f7a; text-decoration: none; transition: 0.2s; margin-bottom: 1rem; }
+        .brand-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0.5rem 0 1rem; }
+        .legend { display: flex; justify-content: center; gap: 1rem; margin: 0 0 1.4rem 0; position: sticky; top: 0; background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); padding: 0.5rem 0.8rem; border-radius: 60px; z-index: 20; }
+        .dot { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 0.7rem; padding: 3px 10px; border-radius: 40px; background: white; }
+        .dot span { width: 10px; height: 10px; border-radius: 20px; display: inline-block; }
+        .v { cursor: pointer; position: relative; display: inline-block; font-weight: 600; border-radius: 10px; padding: 0 2px; transition: background 0.1s; font-size: inherit; }
+        .v.b1 { background: rgba(230, 180, 34, 0.12); border-bottom: 1.5px solid var(--b1-color); }
+        .v.b2 { background: rgba(44, 156, 110, 0.1); border-bottom: 1.5px solid var(--b2-color); }
+        .v.c1 { background: rgba(212, 92, 140, 0.1); border-bottom: 1.5px solid var(--c1-color); }
+        .v.c2 { background: rgba(155, 89, 182, 0.1); border-bottom: 1.5px solid var(--c2-color); }
+        .dynamic-tooltip { position: fixed; z-index: 10000; background: #1e2f3c; color: #f0f3f8; border-radius: 20px; padding: 12px 16px; width: 300px; max-width: 85vw; font-size: 0.75rem; line-height: 1.45; box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3); pointer-events: none; font-family: 'Inter', sans-serif; backdrop-filter: blur(4px); border: 1px solid rgba(255,255,255,0.1); }
+        .dynamic-tooltip b { color: #f7d44a; display: block; margin-bottom: 5px; font-size: 0.85rem; }
+        .dynamic-tooltip i { font-size: 0.65rem; color: #bfd7e5; display: inline-block; margin-bottom: 6px; }
+        .dynamic-tooltip .synonym { margin-top: 6px; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 5px; color: #b9e6c9; font-size: 0.7rem; }
+        p { font-family: 'Merriweather', serif; font-size: 0.9rem; line-height: 1.65; color: #1f2f3c; margin-bottom: 1.2rem; text-align: justify; }
+        .vocab-table { width: 100%; border-collapse: collapse; margin: 2rem 0 1rem; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06); font-size: 0.75rem; }
+        .vocab-table th { background: linear-gradient(135deg, #1f3e48 0%, #2c5a6e 100%); color: white; padding: 12px 10px; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+        .vocab-table td { padding: 10px 10px; border-bottom: 1px solid #eef2f8; transition: background 0.2s ease; }
+        .vocab-table tr:hover td { background: #f8fbfe; }
+        .word-cell { font-weight: 700; }
+        .level-badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 0.65rem; font-weight: 600; margin-left: 6px; }
+        .quiz-card { background: white; border-radius: 22px; margin-bottom: 22px; padding: 1rem 1.2rem; border: 1px solid #eef2f8; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.02); transition: all 0.2s ease; }
+        .opt { display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 6px 0; background: #ffffff; border: 1.5px solid #e2e9f0; border-radius: 50px; font-weight: 500; font-size: 0.8rem; cursor: pointer; transition: 0.2s; }
+        .opt:hover:not(:disabled) { background: #eef6fc; border-color: #7fbbd3; transform: scale(0.98); }
+        .correct { background: #d9f0e3 !important; border-color: #2c9c6e !important; }
+        .wrong { background: #ffe6ea !important; border-color: #e06c7c !important; }
+        .explanation { margin-top: 0.8rem; background: #f2f6f9; border-radius: 18px; padding: 10px 14px; font-size: 0.75rem; border-left: 4px solid #2c9c6e; display: none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+        .score-area { background: linear-gradient(105deg, #1f3e48 0%, #17323b 100%); border-radius: 40px; padding: 8px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; color: white; font-weight: 600; font-size: 0.8rem; }
+        .reset-quiz { background: rgba(255,255,245,0.2); border: none; color: white; border-radius: 40px; padding: 5px 14px; cursor: pointer; font-size: 0.7rem; transition: 0.2s; }
+        .reset-quiz:hover { background: rgba(255,255,245,0.35); transform: scale(0.96); }
+        .quiz-header-brand { background: #eef2f9; border-radius: 40px; padding: 8px 15px; margin-bottom: 18px; text-align: center; font-size: 0.8rem; font-weight: 500; display: inline-block; width: 100%; }
+        .section-title { font-size: 1.1rem; font-weight: 700; margin: 20px 0 10px; padding-bottom: 5px; border-bottom: 2px solid var(--b2-color); color: #1f3e48; }
+        .matching-grid { display: flex; flex-direction: column; gap: 12px; margin: 15px 0; }
+        .match-row { display: flex; flex-direction: column; background: #f8fafc; padding: 8px 12px; border-radius: 16px; }
+        .match-row-header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .match-word { font-weight: 700; width: 100px; color: #1e5f7a; }
+        .match-select { flex: 1; padding: 8px 12px; border-radius: 40px; border: 1.5px solid #e2e9f0; background: white; font-size: 0.8rem; cursor: pointer; }
+        .match-detail { margin-top: 8px; padding: 8px; background: #eef2f9; border-radius: 12px; font-size: 0.7rem; display: none; }
+        .match-detail.show { display: block; }
+        .matching-submit { background: #2c9c6e; color: white; border: none; padding: 8px 20px; border-radius: 40px; margin-top: 10px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+        @media (max-width: 950px) { .dashboard { flex-direction: column; } .reading-section, .quiz-section { width: 100%; height: 50%; border-radius: 0; } body { overflow: auto; height: auto; } .dashboard { height: auto; } }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-section">
+        <div style="text-align:center;">
+            <h1><i class="fas fa-paw"></i> Why we need to protect polar bears</h1>
+            <div class="brand-group">
+                <a href="https://www.facebook.com/nvtielts/" class="brand-link" target="_blank"><i class="fas fa-graduation-cap"></i> IELTS VĂN THẮNG - Academic Hub</a>
+            </div>
+        </div>
+        <div class="legend">
+            <div class="dot"><span style="background: var(--b1-color);"></span> B1 (Intermediate)</div>
+            <div class="dot"><span style="background: var(--b2-color);"></span> B2 (Upper-Int)</div>
+            <div class="dot"><span style="background: var(--c1-color);"></span> C1 (Advanced)</div>
+            <div class="dot"><span style="background: var(--c2-color);"></span> C2 (Proficient)</div>
+        </div>
+
+        <!-- READING PASSAGE: POLAR BEARS with ALL highlighted words (including "toughest", "undergo", "possess", "sleds") -->
+        <p>Polar bears are being increasingly <span class="v b2" data-word="threatened" data-level="b2">threatened</span> by the effects of <span class="v b2" data-word="climate change" data-level="b2">climate change</span>, but their disappearance could have <span class="v b2" data-word="far-reaching" data-level="b2">far-reaching</span> <span class="v b2" data-word="consequences" data-level="b2">consequences</span>. They are uniquely <span class="v b2" data-word="adapted" data-level="b2">adapted</span> to the <span class="v b2" data-word="extreme" data-level="b2">extreme</span> <span class="v b2" data-word="conditions" data-level="b2">conditions</span> of the Arctic Circle, where temperatures can reach -40°C. One reason for this is that they have up to 11 centimetres of fat underneath their skin. Humans with <span class="v b2" data-word="comparative" data-level="b2">comparative</span> levels of <span class="v b2" data-word="adipose tissue" data-level="b2">adipose tissue</span> would be considered <span class="v b1" data-word="obese" data-level="b1">obese</span> and would be likely to suffer from <span class="v b2" data-word="diabetes" data-level="b2">diabetes</span> and <span class="v b2" data-word="heart disease" data-level="b2">heart disease</span>. Yet the polar bear experiences no such <span class="v b2" data-word="consequences" data-level="b2">consequences</span>.</p>
+        <p>A 2014 study by Shi Ping Liu and colleagues <span class="v b2" data-word="sheds light" data-level="b2">sheds light</span> on this <span class="v b2" data-word="mystery" data-level="b2">mystery</span>. They compared the <span class="v b2" data-word="genetic" data-level="b2">genetic</span> structure of polar bears with that of their closest <span class="v b2" data-word="relatives" data-level="b2">relatives</span> from a warmer climate, the brown bears. This allowed them to <span class="v b2" data-word="determine" data-level="b2">determine</span> the <span class="v b2" data-word="genes" data-level="b2">genes</span> that have allowed polar bears to survive in one of the <span class="v b2" data-word="toughest" data-level="b2">toughest</span> environments on Earth. Liu and his colleagues found the polar bears had a gene known as APoB, which reduces levels of low-density lipoproteins (LDLs) – a form of ‘bad’ <span class="v b2" data-word="cholesterol" data-level="b2">cholesterol</span>. In humans, <span class="v c1" data-word="mutations" data-level="c1">mutations</span> of this gene are <span class="v b2" data-word="associated" data-level="b2">associated</span> with increased risk of heart disease. Polar bears may therefore be an important study model to understand heart disease in humans.</p>
+        <p>The <span class="v c1" data-word="genome" data-level="c1">genome</span> of the polar bear may also provide the solution for another condition, one that particularly affects our older generation: <span class="v c1" data-word="osteoporosis" data-level="c1">osteoporosis</span>. This is a disease where bones show reduced <span class="v b2" data-word="density" data-level="b2">density</span>, usually caused by <span class="v b2" data-word="insufficient" data-level="b2">insufficient</span> exercise, reduced calcium <span class="v b2" data-word="intake" data-level="b2">intake</span> or food <span class="v b2" data-word="starvation" data-level="b2">starvation</span>. Bone tissue is constantly being <span class="v c1" data-word="remodelled" data-level="c1">remodelled</span>, meaning that bone is added or removed, depending on nutrient availability and the stress that the bone is under. Female polar bears, however, <span class="v b2" data-word="undergo" data-level="b2">undergo</span> extreme conditions during every <span class="v b2" data-word="pregnancy" data-level="b2">pregnancy</span>. Once autumn comes around, these females will <span class="v b2" data-word="dig" data-level="b2">dig</span> <span class="v b2" data-word="maternity dens" data-level="b2">maternity dens</span> in the snow and will remain there throughout the winter, both before and after the birth of their <span class="v b2" data-word="cubs" data-level="b2">cubs</span>. This process results in about six months of <span class="v b2" data-word="fasting" data-level="b2">fasting</span>, where the female bears have to keep themselves and their cubs alive, <span class="v c1" data-word="depleting" data-level="c1">depleting</span> their own calcium and calorie reserves. Despite this, their bones remain strong and <span class="v b2" data-word="dense" data-level="b2">dense</span>.</p>
+        <p>Physiologists Alanda Lennox and Allen Goodship found an explanation for this <span class="v c1" data-word="paradox" data-level="c1">paradox</span> in 2008. They discovered that <span class="v b2" data-word="pregnant" data-level="b2">pregnant</span> bears were able to increase the density of their bones before they started to build their dens. In addition, six months later, when they finally <span class="v b2" data-word="emerged" data-level="b2">emerged</span> from the den with their cubs, there was no evidence of significant loss of bone density. <span class="v b2" data-word="hibernating" data-level="b2">Hibernating</span> brown bears do not have this <span class="v b2" data-word="capacity" data-level="b2">capacity</span> and must therefore <span class="v b2" data-word="resort to" data-level="b2">resort to</span> major bone reformation in the following spring. If the <span class="v c1" data-word="mechanism" data-level="c1">mechanism</span> of bone remodelling in polar bears can be understood, many <span class="v b2" data-word="bedridden" data-level="b2">bedridden</span> humans, and even <span class="v b2" data-word="astronauts" data-level="b2">astronauts</span>, could potentially benefit.</p>
+        <p>The medical benefits of the polar bear for humanity certainly have their importance in our <span class="v b2" data-word="conservation" data-level="b2">conservation</span> efforts, but these should not be the only factors taken into consideration. We tend to want to protect animals we think are intelligent and <span class="v b2" data-word="possess" data-level="b2">possess</span> emotions, such as elephants and <span class="v b2" data-word="primates" data-level="b2">primates</span>. Bears, on the other hand, seem to be <span class="v b2" data-word="perceived" data-level="b2">perceived</span> as stupid and in many cases violent. And yet <span class="v c1" data-word="anecdotal" data-level="c1">anecdotal</span> evidence from the field challenges those <span class="v b2" data-word="assumptions" data-level="b2">assumptions</span>, suggesting for example that polar bears have good <span class="v b2" data-word="problem-solving" data-level="b2">problem-solving</span> abilities. A male bear called GoGo in Tennoji Zoo, Osaka, has even been observed making use of a tool to <span class="v b2" data-word="manipulate" data-level="b2">manipulate</span> his environment. The bear used a tree branch on multiple occasions to <span class="v b2" data-word="dislodge" data-level="b2">dislodge</span> a piece of meat hung out of his reach. Problem-solving ability has also been <span class="v b2" data-word="witnessed" data-level="b2">witnessed</span> in wild polar bears, although not as obviously as with GoGo. A calculated move by a male bear involved running and jumping onto barrels in an <span class="v b2" data-word="attempt" data-level="b2">attempt</span> to get to a photographer standing on a platform four metres high.</p>
+        <p>In other studies, such as one by Alison Ames in 2008, polar bears showed <span class="v c1" data-word="deliberate" data-level="c1">deliberate</span> and focused <span class="v b2" data-word="manipulation" data-level="b2">manipulation</span>. For example, Ames observed bears putting objects in <span class="v b2" data-word="piles" data-level="b2">piles</span> and then knocking them over in what appeared to be a game. The study demonstrates that bears are capable of <span class="v b2" data-word="agile" data-level="b2">agile</span> and thought-out behaviours. These examples suggest bears have greater <span class="v b2" data-word="creativity" data-level="b2">creativity</span> and problem-solving abilities than previously thought.</p>
+        <p><span class="v b1" data-word="As for" data-level="b1">As for</span> emotions, while the evidence is once again anecdotal, many bears have been seen to hit out at ice and snow – seemingly out of <span class="v b2" data-word="frustration" data-level="b2">frustration</span> – when they have just missed out on a kill. Moreover, polar bears can form unusual relationships with other species, including playing with the dogs used to pull <span class="v b2" data-word="sleds" data-level="b2">sleds</span> in the Arctic. Remarkably, one hand-raised polar bear called Agee has formed a close relationship with her owner Mark Dumas to the point where they even swim together. This is even more <span class="v c1" data-word="astonishing" data-level="c1">astonishing</span> since polar bears are known to actively hunt humans in the wild.</p>
+        <p>If climate change were to lead to their <span class="v c1" data-word="extinction" data-level="c1">extinction</span>, this would mean not only the loss of potential <span class="v c1" data-word="breakthroughs" data-level="c1">breakthroughs</span> in human medicine, but more importantly, the disappearance of an intelligent, <span class="v c1" data-word="majestic" data-level="c1">majestic</span> animal.</p>
+
+        <table class="vocab-table" id="vocab-table">
+            <thead>汽<th>📖 Word</th><th>🔊 IPA</th><th>🇻🇳 Meaning</th><th>🔁 Synonym(s)</th></thead>
+            <tbody id="vocab-table-body"></tbody>
+         </table>
+    </div>
+
+    <div class="quiz-section">
+        <div class="score-area">
+            <span><i class="fas fa-trophy"></i> MASTERY SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 42</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-sync-alt"></i> Reset</button>
+        </div>
+        <div class="quiz-header-brand">
+            <i class="fas fa-chalkboard-teacher"></i> <strong>IELTS VĂN THẮNG - Academic Hub</strong> — <a href="https://www.facebook.com/nvtielts/" target="_blank">facebook.com/nvtielts</a>
+        </div>
+        <h1 style="font-size: 1.4rem; margin-bottom: 0.3rem;"><i class="fas fa-question-circle"></i> Vocabulary & Comprehension Quiz</h1>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ========== ENHANCED VOCAB DATABASE (includes all new words: toughest, undergo, possess, sleds) ==========
+    const vocabulary = [
+        { w: "threatened", lvl: "b2", en: "in danger, at risk", vn: "bị đe dọa", syn: "endangered, imperiled", ipa: "/ˈθret.ənd/" },
+        { w: "climate change", lvl: "b2", en: "long-term shift in weather patterns", vn: "biến đổi khí hậu", syn: "global warming, climatic shift", ipa: "/ˈklaɪ.mət tʃeɪndʒ/" },
+        { w: "far-reaching", lvl: "b2", en: "having wide influence or effect", vn: "sâu rộng, ảnh hưởng lớn", syn: "extensive, sweeping", ipa: "/ˌfɑːˈriː.tʃɪŋ/" },
+        { w: "consequences", lvl: "b2", en: "results or effects", vn: "hậu quả", syn: "outcomes, repercussions", ipa: "/ˈkɒn.sɪ.kwən.sɪz/" },
+        { w: "adapted", lvl: "b2", en: "adjusted to new conditions", vn: "thích nghi", syn: "acclimatized, adjusted", ipa: "/əˈdæp.tɪd/" },
+        { w: "extreme", lvl: "b2", en: "very severe or intense", vn: "khắc nghiệt", syn: "severe, intense", ipa: "/ɪkˈstriːm/" },
+        { w: "conditions", lvl: "b2", en: "circumstances or state", vn: "điều kiện", syn: "situations, environments", ipa: "/kənˈdɪʃ.ənz/" },
+        { w: "comparative", lvl: "b2", en: "measured or judged by comparison", vn: "tương đối, so sánh", syn: "relative, comparable", ipa: "/kəmˈpær.ə.tɪv/" },
+        { w: "adipose tissue", lvl: "b2", en: "body fat", vn: "mô mỡ", syn: "fat tissue, fatty layer", ipa: "/ˈæd.ɪ.pəʊs ˈtɪʃ.uː/" },
+        { w: "obese", lvl: "b1", en: "extremely overweight", vn: "béo phì", syn: "overweight, corpulent", ipa: "/əʊˈbiːs/" },
+        { w: "diabetes", lvl: "b2", en: "metabolic disease", vn: "tiểu đường", syn: "sugar disease", ipa: "/ˌdaɪ.əˈbiː.tiːz/" },
+        { w: "heart disease", lvl: "b2", en: "illness affecting the heart", vn: "bệnh tim", syn: "cardiac condition", ipa: "/hɑːrt dɪˈziːz/" },
+        { w: "sheds light", lvl: "b2", en: "makes clear, explains", vn: "làm sáng tỏ", syn: "clarifies, illuminates", ipa: "/ʃedz laɪt/" },
+        { w: "mystery", lvl: "b2", en: "something not understood", vn: "bí ẩn", syn: "enigma, puzzle", ipa: "/ˈmɪs.tər.i/" },
+        { w: "genetic", lvl: "b2", en: "relating to genes", vn: "di truyền", syn: "hereditary, genomic", ipa: "/dʒəˈnet.ɪk/" },
+        { w: "relatives", lvl: "b2", en: "family members; related species", vn: "họ hàng", syn: "kin, relations", ipa: "/ˈrel.ə.tɪvz/" },
+        { w: "determine", lvl: "b2", en: "find out or decide", vn: "xác định", syn: "establish, ascertain", ipa: "/dɪˈtɜː.mɪn/" },
+        { w: "genes", lvl: "b2", en: "units of heredity", vn: "gen", syn: "DNA segments", ipa: "/dʒiːnz/" },
+        { w: "toughest", lvl: "b2", en: "most difficult or severe", vn: "khắc nghiệt nhất, khó khăn nhất", syn: "hardest, harshest", ipa: "/ˈtʌf.ɪst/" },
+        { w: "cholesterol", lvl: "b2", en: "fatty substance in blood", vn: "cholesterol", syn: "lipid, sterol", ipa: "/kəˈles.tər.ɒl/" },
+        { w: "mutations", lvl: "c1", en: "changes in DNA sequence", vn: "đột biến", syn: "alterations, variations", ipa: "/mjuːˈteɪ.ʃənz/" },
+        { w: "associated", lvl: "b2", en: "connected or linked", vn: "liên quan", syn: "linked, connected", ipa: "/əˈsəʊ.si.eɪ.tɪd/" },
+        { w: "genome", lvl: "c1", en: "complete set of genetic material", vn: "bộ gen", syn: "genetic code", ipa: "/ˈdʒiː.nəʊm/" },
+        { w: "osteoporosis", lvl: "c1", en: "bone weakening disease", vn: "loãng xương", syn: "brittle bone disease", ipa: "/ˌɒs.ti.əʊ.pəˈrəʊ.sɪs/" },
+        { w: "density", lvl: "b2", en: "compactness, mass per volume", vn: "mật độ", syn: "thickness, solidity", ipa: "/ˈden.sə.ti/" },
+        { w: "insufficient", lvl: "b2", en: "not enough", vn: "không đủ", syn: "inadequate, lacking", ipa: "/ˌɪn.səˈfɪʃ.ənt/" },
+        { w: "intake", lvl: "b2", en: "amount taken in", vn: "lượng hấp thụ", syn: "consumption, ingestion", ipa: "/ˈɪn.teɪk/" },
+        { w: "starvation", lvl: "b2", en: "suffering from lack of food", vn: "đói kém, nạn đói", syn: "famine, malnourishment", ipa: "/stɑːˈveɪ.ʃən/" },
+        { w: "remodelled", lvl: "c1", en: "reshaped or rebuilt", vn: "tái tạo", syn: "reconstructed, reformed", ipa: "/ˌriːˈmɒd.əld/" },
+        { w: "undergo", lvl: "b2", en: "experience or endure", vn: "trải qua, chịu đựng", syn: "experience, endure, go through", ipa: "/ˌʌn.dəˈɡəʊ/" },
+        { w: "pregnancy", lvl: "b2", en: "state of carrying offspring", vn: "mang thai", syn: "gestation, maternity", ipa: "/ˈpreɡ.nən.si/" },
+        { w: "dig", lvl: "b2", en: "break up and move earth", vn: "đào", syn: "excavate, burrow", ipa: "/dɪɡ/" },
+        { w: "maternity dens", lvl: "b2", en: "nests for giving birth", vn: "hang sinh con", syn: "birthing chambers, nurseries", ipa: "/məˈtɜː.nə.ti denz/" },
+        { w: "cubs", lvl: "b2", en: "young bears", vn: "gấu con", syn: "offspring, young", ipa: "/kʌbz/" },
+        { w: "fasting", lvl: "b2", en: "abstaining from food", vn: "nhịn ăn", syn: "starving, abstinence", ipa: "/ˈfɑː.stɪŋ/" },
+        { w: "depleting", lvl: "c1", en: "using up resources", vn: "cạn kiệt", syn: "exhausting, draining", ipa: "/dɪˈpliː.tɪŋ/" },
+        { w: "dense", lvl: "b2", en: "thick, compact", vn: "dày đặc, đặc chắc", syn: "solid, compressed", ipa: "/dens/" },
+        { w: "paradox", lvl: "c1", en: "contradictory situation", vn: "nghịch lý", syn: "contradiction, anomaly", ipa: "/ˈpær.ə.dɒks/" },
+        { w: "pregnant", lvl: "b2", en: "expecting offspring", vn: "có thai", syn: "expecting, gravid", ipa: "/ˈpreɡ.nənt/" },
+        { w: "emerged", lvl: "b2", en: "came out", vn: "xuất hiện", syn: "appeared, surfaced", ipa: "/ɪˈmɜːdʒd/" },
+        { w: "hibernating", lvl: "b2", en: "in a dormant state over winter", vn: "ngủ đông", syn: "dormant, torpid", ipa: "/ˈhaɪ.bə.neɪ.tɪŋ/" },
+        { w: "capacity", lvl: "b2", en: "ability to do something", vn: "khả năng", syn: "capability, potential", ipa: "/kəˈpæs.ə.ti/" },
+        { w: "resort to", lvl: "b2", en: "use as a last option", vn: "dùng đến, nhờ đến", syn: "turn to, fall back on", ipa: "/rɪˈzɔːt tuː/" },
+        { w: "mechanism", lvl: "c1", en: "system or process", vn: "cơ chế", syn: "procedure, method", ipa: "/ˈmek.ə.nɪ.zəm/" },
+        { w: "bedridden", lvl: "b2", en: "confined to bed", vn: "nằm liệt giường", syn: "incapacitated, housebound", ipa: "/ˈbed.rɪd.ən/" },
+        { w: "astronauts", lvl: "b2", en: "space travelers", vn: "phi hành gia", syn: "spacemen", ipa: "/ˈæs.trə.nɔːts/" },
+        { w: "conservation", lvl: "b2", en: "protection of nature", vn: "bảo tồn", syn: "preservation, safeguarding", ipa: "/ˌkɒn.səˈveɪ.ʃən/" },
+        { w: "possess", lvl: "b2", en: "have, own, or hold", vn: "sở hữu, có", syn: "have, own, hold", ipa: "/pəˈzes/" },
+        { w: "primates", lvl: "b2", en: "mammals including monkeys, apes, humans", vn: "linh trưởng", syn: "monkeys, apes", ipa: "/ˈpraɪ.meɪts/" },
+        { w: "perceived", lvl: "b2", en: "regarded as, understood", vn: "nhận thức, coi như", syn: "viewed, considered", ipa: "/pəˈsiːvd/" },
+        { w: "anecdotal", lvl: "c1", en: "based on personal accounts", vn: "không chính thức", syn: "informal, unverified", ipa: "/ˌæn.ɪkˈdəʊ.təl/" },
+        { w: "assumptions", lvl: "b2", en: "things accepted as true", vn: "giả định", syn: "presumptions, beliefs", ipa: "/əˈsʌmp.ʃənz/" },
+        { w: "problem-solving", lvl: "b2", en: "finding solutions", vn: "giải quyết vấn đề", syn: "analytical thinking", ipa: "/ˈprɒb.ləm sɒlv.ɪŋ/" },
+        { w: "manipulate", lvl: "b2", en: "handle or control skillfully", vn: "thao tác", syn: "handle, operate", ipa: "/məˈnɪp.jə.leɪt/" },
+        { w: "dislodge", lvl: "b2", en: "remove from position", vn: "làm bật ra", syn: "unstick, extract", ipa: "/dɪsˈlɒdʒ/" },
+        { w: "witnessed", lvl: "b2", en: "seen or observed", vn: "chứng kiến", syn: "observed, seen", ipa: "/ˈwɪt.nəst/" },
+        { w: "attempt", lvl: "b2", en: "effort to achieve something", vn: "nỗ lực, cố gắng", syn: "try, endeavor", ipa: "/əˈtempt/" },
+        { w: "deliberate", lvl: "c1", en: "intentional and conscious", vn: "cố ý", syn: "intentional, planned", ipa: "/dɪˈlɪb.ər.ət/" },
+        { w: "manipulation", lvl: "b2", en: "skilful handling or control", vn: "sự thao tác", syn: "handling, operation", ipa: "/məˌnɪp.jəˈleɪ.ʃən/" },
+        { w: "piles", lvl: "b2", en: "heaps, stacks", vn: "đống, chồng", syn: "stacks, mounds", ipa: "/paɪlz/" },
+        { w: "agile", lvl: "b2", en: "quick and coordinated movement", vn: "nhanh nhẹn", syn: "nimble, dexterous", ipa: "/ˈædʒ.aɪl/" },
+        { w: "creativity", lvl: "b2", en: "use of imagination", vn: "sáng tạo", syn: "innovation, originality", ipa: "/ˌkriː.eɪˈtɪv.ə.ti/" },
+        { w: "As for", lvl: "b1", en: "regarding, concerning", vn: "về phần", syn: "with regard to, concerning", ipa: "/æz fɔːr/" },
+        { w: "frustration", lvl: "b2", en: "feeling of being upset", vn: "sự thất vọng", syn: "annoyance, exasperation", ipa: "/frʌˈstreɪ.ʃən/" },
+        { w: "sleds", lvl: "b2", en: "vehicles on runners for traveling over snow", vn: "xe trượt tuyết", syn: "sledges, sleighs", ipa: "/sledz/" },
+        { w: "astonishing", lvl: "c1", en: "amazing, surprising", vn: "đáng kinh ngạc", syn: "astounding, remarkable", ipa: "/əˈstɒn.ɪ.ʃɪŋ/" },
+        { w: "extinction", lvl: "c1", en: "dying out completely", vn: "tuyệt chủng", syn: "disappearance, eradication", ipa: "/ɪkˈstɪŋk.ʃən/" },
+        { w: "breakthroughs", lvl: "c1", en: "major discoveries", vn: "đột phá", syn: "advances, innovations", ipa: "/ˈbreɪk.θruːz/" },
+        { w: "majestic", lvl: "c1", en: "grand and impressive", vn: "hùng vĩ", syn: "magnificent, glorious", ipa: "/məˈdʒes.tɪk/" }
+    ];
+
+    // Build vocab table
+    const tbody = document.getElementById("vocab-table-body");
+    vocabulary.forEach(item => {
+        const levelBadge = `<span class="level-badge" style="background:var(--${item.lvl}-color); color:white;">${item.lvl.toUpperCase()}</span>`;
+        tbody.innerHTML += `汽<td class="word-cell"><b style="color:var(--${item.lvl}-color)">${item.w}</b> ${levelBadge}</td><td><i>${item.ipa}</i></td><td><b>${item.vn}</b></td><td>${item.syn}</td>`;
+    });
+
+    // Tooltip & audio
+    let activeTooltip = null, hideTimeout = null;
+    function getTooltipContent(wordKey) {
+        const entry = vocabulary.find(v => v.w.toLowerCase() === wordKey.toLowerCase());
+        if (entry) {
+            return `<b>📌 ${entry.w} (${entry.lvl.toUpperCase()})</b><i>${entry.ipa}</i><br>🇬🇧 ${entry.en}<br>🇻🇳 ${entry.vn}<div class="synonym">🔁 Synonyms: ${entry.syn}</div>`;
+        }
+        return `<b>🔍 ${wordKey}</b><br>Meaning: (not found)`;
+    }
+    function createTooltip(content, target) {
+        const rect = target.getBoundingClientRect();
+        const div = document.createElement('div');
+        div.className = 'dynamic-tooltip';
+        div.innerHTML = content;
+        document.body.appendChild(div);
+        const tr = div.getBoundingClientRect();
+        let top = rect.top - tr.height - 10, left = rect.left + rect.width/2 - tr.width/2;
+        if (top < 10) top = rect.bottom + 10;
+        if (left < 10) left = 10;
+        if (left + tr.width > window.innerWidth - 10) left = window.innerWidth - tr.width - 10;
+        div.style.top = `${top}px`; div.style.left = `${left}px`;
+        return div;
+    }
+    function showTooltip(e) {
+        const target = e.currentTarget;
+        const word = target.getAttribute('data-word');
+        if (!word) return;
+        const html = getTooltipContent(word);
+        if (hideTimeout) clearTimeout(hideTimeout);
+        if (activeTooltip) activeTooltip.remove();
+        activeTooltip = createTooltip(html, target);
+    }
+    function hideTooltip() {
+        if (hideTimeout) clearTimeout(hideTimeout);
+        hideTimeout = setTimeout(() => { if(activeTooltip){ activeTooltip.remove(); activeTooltip=null; } }, 150);
+    }
+    document.querySelectorAll('.v').forEach(el => {
+        el.addEventListener('mouseenter', showTooltip);
+        el.addEventListener('mouseleave', hideTooltip);
+        const word = el.getAttribute('data-word');
+        if(word) {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(word);
+                utterance.lang = 'en-GB';
+                window.speechSynthesis.speak(utterance);
+            });
+        }
+    });
+
+    // ---------- QUIZ (unchanged, works with updated vocab) ----------
+    const part1_def = [
+        { q: "What does “consequences” mean?", correct: "Results or effects", opts: ["Causes","Results or effects","Risks","Origins"] },
+        { q: "What does “adapted” mean?", correct: "Adjusted to new conditions", opts: ["Rejected","Adjusted to new conditions","Destroyed","Ignored"] },
+        { q: "What is “osteoporosis”?", correct: "Bone weakening disease", opts: ["Heart condition","Bone weakening disease","Diabetes","High cholesterol"] },
+        { q: "“Depleting” means:", correct: "Using up resources", opts: ["Refilling","Using up resources","Creating more","Storing"] },
+        { q: "“Anecdotal evidence” refers to:", correct: "Personal accounts, not scientific proof", opts: ["Scientific data","Personal accounts, not scientific proof","Laboratory results","Statistical analysis"] },
+        { q: "What does “manipulate” mean?", correct: "Handle or control skillfully", opts: ["Ignore","Handle or control skillfully","Destroy","Observe"] },
+        { q: "“Paradox” is a:", correct: "Contradictory situation", opts: ["Simple truth","Contradictory situation","Common fact","Reliable statement"] },
+        { q: "What is “extinction”?", correct: "Dying out completely", opts: ["Preservation","Dying out completely","Expansion","Evolution"] }
+    ];
+    const part2_fill = [
+        { q: "Polar bears are uniquely _______ to the Arctic's extreme cold.", correct: "adapted", opts: ["adapted","resistant","opposed","sensitive"] },
+        { q: "The female bear undergoes six months of _______ while nursing her cubs.", correct: "fasting", opts: ["feasting","fasting","sleeping","hunting"] },
+        { q: "A _______ in the APoB gene increases heart disease risk in humans.", correct: "mutation", opts: ["mutation","duplication","deletion","expression"] },
+        { q: "Bears show _______ behaviours like using tools to get food.", correct: "problem-solving", opts: ["problem-solving","aggressive","passive","random"] },
+        { q: "The _______ of polar bears would be a tragic loss for biodiversity.", correct: "extinction", opts: ["extinction","conservation","adaptation","migration"] },
+        { q: "If the bone-remodelling _______ is understood, astronauts may benefit.", correct: "mechanism", opts: ["mechanism","density","capacity","tissue"] },
+        { q: "GoGo the bear used a branch to _______ a piece of meat.", correct: "dislodge", opts: ["dislodge","attach","hide","eat"] },
+        { q: "Polar bears have a remarkable _______ to withstand long periods without food.", correct: "capacity", opts: ["capacity","obesity","weakness","density"] }
+    ];
+    const matchingPairs = [
+        { word: "adapt", definition: "adjust to environment" },
+        { word: "fasting", definition: "abstaining from food" },
+        { word: "deplete", definition: "use up resources" },
+        { word: "conservation", definition: "protection of nature" },
+        { word: "genome", definition: "complete set of genes" },
+        { word: "agile", definition: "quick and nimble" },
+        { word: "creativity", definition: "imaginative thinking" },
+        { word: "frustration", definition: "feeling of annoyance" },
+        { word: "breakthrough", definition: "major discovery" }
+    ];
+    const part4_phrases = [
+        { q: "“Sheds light on” means:", correct: "Makes clear or explains", opts: ["Hides","Makes clear or explains","Complicates","Ignores"] },
+        { q: "“As for” means:", correct: "Regarding, concerning", opts: ["Except for","Regarding, concerning","Instead of","Because of"] }
+    ];
+    let part1Items = part1_def.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part2Items = part2_fill.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let part4Items = part4_phrases.map((item, idx) => ({ type: "mcq", id: idx, q: item.q, correct: item.correct, opts: [...item.opts], answered: false }));
+    let matchingSelections = new Array(matchingPairs.length).fill("");
+    let matchingSubmitted = false, matchingScore = 0, mcqCorrect = 0;
+    let totalMCQs = part1_def.length + part2_fill.length + part4_phrases.length;
+    let totalPossible = totalMCQs + matchingPairs.length;
+
+    function formatVocabDetails(word) {
+        const info = vocabulary.find(v => v.w.toLowerCase() === word.toLowerCase()) || { en: word, vn: "", syn: "—", ipa: "—" };
+        return `<div style="margin-top:6px; border-top:1px solid #e2e9f0; padding-top:6px;"><strong>📖 ${word}</strong><br>🇬🇧 ${info.en}<br>🇻🇳 ${info.vn}<br>🔊 ${info.ipa}<br>🔁 ${info.syn}</div>`;
+    }
+    function handleMCQ(item, selected, btn, card, expDiv) {
+        if (item.answered) return;
+        item.answered = true;
+        const isCorrect = (selected === item.correct);
+        if (isCorrect) { btn.classList.add('correct'); mcqCorrect++; }
+        else { btn.classList.add('wrong'); card.querySelectorAll('.opt').forEach(b => { if (b.innerText === item.correct) b.classList.add('correct'); }); }
+        card.querySelectorAll('.opt').forEach(b => b.disabled = true);
+        let explanationHtml = `<div><strong>${isCorrect ? '✅ Correct!' : '❌ Incorrect!'}</strong></div><div><strong>Your choice:</strong> ${selected}${formatVocabDetails(selected)}</div>`;
+        if (!isCorrect) { explanationHtml += `<div style="margin-top:10px;"><strong>✔ Correct answer:</strong> ${item.correct}${formatVocabDetails(item.correct)}</div>`; }
+        expDiv.innerHTML = explanationHtml; expDiv.style.display = 'block';
+        updateTotalScore();
+    }
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container'); container.innerHTML = '';
+        function renderMCQSection(title, items, startNum) {
+            const titleDiv = document.createElement('div'); titleDiv.className = 'section-title'; titleDiv.innerHTML = `<i class="fas fa-list-ul"></i> ${title}`; container.appendChild(titleDiv);
+            items.forEach((item, idx) => {
+                const card = document.createElement('div'); card.className = 'quiz-card';
+                const qP = document.createElement('p'); qP.style.fontWeight = "600"; qP.style.fontSize = "0.85rem"; qP.innerHTML = `<b>${startNum + idx}. ${item.q}</b>`;
+                card.appendChild(qP); const optsDiv = document.createElement('div'); const expDiv = document.createElement('div'); expDiv.className = 'explanation';
+                item.opts.forEach(opt => { const btn = document.createElement('button'); btn.className = 'opt'; btn.innerText = opt; btn.onclick = () => handleMCQ(item, opt, btn, card, expDiv); optsDiv.appendChild(btn); });
+                card.appendChild(optsDiv); card.appendChild(expDiv); container.appendChild(card);
+            });
+        }
+        renderMCQSection("🧠 PART 1: Definition (MCQ)", part1Items, 1);
+        renderMCQSection("✍️ PART 2: Fill in blank (MCQ)", part2Items, part1Items.length+1);
+        const matchTitle = document.createElement('div'); matchTitle.className = 'section-title'; matchTitle.innerHTML = `<i class="fas fa-puzzle-piece"></i> 🔗 PART 3: Matching (Synonyms/Definitions)`; container.appendChild(matchTitle);
+        const matchCard = document.createElement('div'); matchCard.className = 'quiz-card'; const grid = document.createElement('div'); grid.className = 'matching-grid';
+        const shuffledMatches = [...matchingPairs];
+        for (let i = shuffledMatches.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [shuffledMatches[i], shuffledMatches[j]] = [shuffledMatches[j], shuffledMatches[i]]; }
+        shuffledMatches.forEach((pair) => {
+            const originalIndex = matchingPairs.findIndex(p => p.word === pair.word);
+            const row = document.createElement('div'); row.className = 'match-row';
+            const headerDiv = document.createElement('div'); headerDiv.className = 'match-row-header';
+            const wordSpan = document.createElement('span'); wordSpan.className = 'match-word'; wordSpan.innerHTML = `<strong>${pair.word}</strong>`;
+            const select = document.createElement('select'); select.className = 'match-select';
+            select.innerHTML = `<option value="">-- Select meaning --</option>`;
+            matchingPairs.forEach(defItem => { select.innerHTML += `<option value="${defItem.definition}">${defItem.definition}</option>`; });
+            if (matchingSubmitted) select.disabled = true;
+            if (matchingSelections[originalIndex]) select.value = matchingSelections[originalIndex];
+            select.addEventListener('change', (e) => { if (!matchingSubmitted) matchingSelections[originalIndex] = e.target.value; });
+            headerDiv.appendChild(wordSpan); headerDiv.appendChild(select); row.appendChild(headerDiv);
+            const detailDiv = document.createElement('div'); detailDiv.className = 'match-detail'; row.appendChild(detailDiv); grid.appendChild(row);
+        });
+        matchCard.appendChild(grid);
+        const submitBtn = document.createElement('button'); submitBtn.innerText = matchingSubmitted ? "✔ Matching Completed" : "Submit Matching"; submitBtn.className = 'matching-submit';
+        if (matchingSubmitted) submitBtn.disabled = true;
+        submitBtn.onclick = () => {
+            if (matchingSubmitted) return; matchingSubmitted = true; matchingScore = 0;
+            const rows = grid.querySelectorAll('.match-row');
+            rows.forEach((row, idx) => {
+                const select = row.querySelector('.match-select'); const selectedDef = select.value;
+                const wordSpan = row.querySelector('.match-word strong').innerText;
+                const originalPair = matchingPairs.find(p => p.word === wordSpan);
+                const detailDiv = row.querySelector('.match-detail');
+                const vocabInfo = vocabulary.find(v => v.w.toLowerCase() === originalPair.word.toLowerCase()) || { en: originalPair.word, vn: "", syn: "—", ipa: "—" };
+                if (selectedDef === originalPair.definition) { matchingScore++; detailDiv.innerHTML = `<i class="fas fa-check-circle" style="color:#2c9c6e;"></i> ✅ Correct! <b>${originalPair.word}</b> → ${originalPair.definition}<br>📖 ${vocabInfo.en}<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                else { detailDiv.innerHTML = `<i class="fas fa-times-circle" style="color:#d45c8c;"></i> ❌ Incorrect. Correct: ${originalPair.definition}<br><b>${originalPair.word}</b> (${vocabInfo.en})<br>🇻🇳 ${vocabInfo.vn}<br>🔊 ${vocabInfo.ipa}<br>🔁 ${vocabInfo.syn}`; }
+                detailDiv.classList.add('show'); select.disabled = true;
+            });
+            submitBtn.innerText = "Matching Completed"; submitBtn.disabled = true; updateTotalScore();
+        };
+        matchCard.appendChild(submitBtn); container.appendChild(matchCard);
+        renderMCQSection("🧩 PART 4: Phrase Usage", part4Items, part1Items.length+part2Items.length+1);
+        updateTotalScore();
+    }
+    function updateTotalScore() { const totalMatchScore = matchingSubmitted ? matchingScore : 0; const totalCorrect = mcqCorrect + totalMatchScore; document.getElementById('scoreDisplay').innerText = `${totalCorrect} / ${totalPossible}`; }
+    function resetFullQuiz() { part1Items.forEach(i => i.answered = false); part2Items.forEach(i => i.answered = false); part4Items.forEach(i => i.answered = false); mcqCorrect = 0; matchingSelections.fill(""); matchingSubmitted = false; matchingScore = 0; renderQuiz(); }
+    renderQuiz(); document.getElementById('resetQuizBtn').addEventListener('click', resetFullQuiz);
+</script>
+</body>
+</html>
